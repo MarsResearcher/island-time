@@ -1,0 +1,11 @@
+{
+  "viewport": {
+    "w": 390,
+    "h": 844
+  },
+  "mean": null,
+  "p50": null,
+  "p95": null,
+  "n": 0,
+  "note": "perf sample timed out under SwiftShader; no FPS invented"
+}

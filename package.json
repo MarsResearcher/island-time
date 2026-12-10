@@ -7,7 +7,12 @@
   "type": "module",
   "scripts": {
     "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=cozy.js",
-    "shots": "node shot2.mjs",
+    "shots": "SHOTS_DIR=shots/v6 node shot2.mjs",
+    "shots:v6": "SHOTS_DIR=shots/v6 node shot2.mjs",
+    "shots:v5": "SHOTS_DIR=shots/v5 node shot2.mjs",
+    "shots:v4": "SHOTS_DIR=shots/v4 node shot2.mjs",
+    "shots:v3": "SHOTS_DIR=shots/v3 node shot2.mjs",
+    "shots:v2": "SHOTS_DIR=shots/v2 node shot2.mjs",
     "shots:v1": "node shot.mjs"
   },
   "dependencies": { "three": "^0.186.1" },
