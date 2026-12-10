@@ -4,6 +4,8 @@
     "h": 800
   },
   "mean": null,
-  "timedOut": true,
+  "p50": null,
+  "p95": null,
+  "n": 0,
   "note": "perf sample timed out under SwiftShader; no FPS invented"
 }

@@ -335,53 +335,55 @@ function flowerStem(){const parts=[];const stem=new THREE.CylinderGeometry(.014,
 // lantern halos & lights
 const haloM=new THREE.SpriteMaterial({map:null,color:'#ffc27a',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0});
 const halos=[];const lampLights=[];
-// ---------- character: mochi jelly bunny — readable ears + fluffy back
+// ---------- character: round bunny with readable identity (cream head / apricot body / pink scarf)
+// Keep soft rim + light sheen for 绒绒; avoid heavy transmission that washes into a white egg.
 const hero=new THREE.Group();scene.add(hero);hero.position.set(0,0,4);
 const body=new THREE.Group();hero.add(body);
-const furTex=mkCanvasTex((x,S)=>{x.fillStyle='#fffaf4';x.fillRect(0,0,S,S);
- for(let i=0;i<1200;i++){const a=Math.random()*Math.PI*2,r=Math.random()*S*.48;x.strokeStyle=`rgba(255,230,210,${.04+Math.random()*.07})`;x.lineWidth=1+Math.random();x.beginPath();x.moveTo(S/2+Math.cos(a)*r,S/2+Math.sin(a)*r);x.lineTo(S/2+Math.cos(a)*(r+2+Math.random()*4),S/2+Math.sin(a)*(r+2+Math.random()*4));x.stroke();}
- for(let i=0;i<400;i++){x.fillStyle=`rgba(255,255,255,${.1+Math.random()*.14})`;x.beginPath();x.arc(Math.random()*S,Math.random()*S,1+Math.random()*2,0,6.28);x.fill();}},128);
-const bodyM=jelly('#fffaf4',{roughness:.48,map:furTex,transmission:isMobile?.06:.32,opacity:.95,emissiveIntensity:.14,clearcoat:.28,sheen:1,sheenRoughness:.68,sheenColor:C('#fff0e8')});
-const torsoM=jelly('#ffe4c4',{roughness:.5,map:furTex,transmission:isMobile?.04:.28,opacity:.95,emissiveIntensity:.12,sheen:1,sheenRoughness:.7,sheenColor:C('#ffe8d8')});
-const fluffM=jelly('#fff8f2',{roughness:.58,opacity:.72,transmission:isMobile?.08:.4,emissiveIntensity:.1,clearcoat:.15,sheen:1,sheenRoughness:.88,sheenColor:C('#ffe8dc')});
-const torso=new THREE.Mesh(new THREE.SphereGeometry(.38,28,20),torsoM);torso.scale.set(1.15,.9,1.05);torso.position.y=.46;body.add(torso);
-const belly=new THREE.Mesh(new THREE.SphereGeometry(.28,18,14),jelly('#fff6ea',{opacity:.94,emissiveIntensity:.14,sheen:1,sheenRoughness:.75}));belly.scale.set(1.1,.9,.7);belly.position.set(0,.44,.2);body.add(belly);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.78,32,24),bodyM);head.position.y=1.22;body.add(head);
-// soft fuzzy shell around head/body (slight 绒绒 silhouette, not fur explosion)
-const fuzzShell=new THREE.Mesh(new THREE.SphereGeometry(.82,24,18),fluffM);fuzzShell.scale.set(1.06,1.04,1.05);fuzzShell.position.y=1.22;body.add(fuzzShell);
-const fuzzBody=new THREE.Mesh(new THREE.SphereGeometry(.42,20,16),fluffM);fuzzBody.scale.set(1.2,.95,1.12);fuzzBody.position.y=.46;body.add(fuzzBody);
-const cheekL=new THREE.Mesh(new THREE.SphereGeometry(.24,14,12),jelly('#ffe8d6',{opacity:.88,emissiveIntensity:.1,sheen:1,sheenRoughness:.65}));cheekL.position.set(-.48,1.12,.38);body.add(cheekL);
-const cheekR=cheekL.clone();cheekR.position.x=.48;body.add(cheekR);
-for(const[x,y,z,s]of[[-.55,1.18,.2,.13],[.55,1.18,.2,.13],[-.22,1.74,.04,.11],[.22,1.74,.04,.11],[0,1.82,-.04,.1],[-.38,1.58,-.16,.09],[.38,1.58,-.16,.09],[-.5,1.35,.05,.09],[.5,1.35,.05,.09]]){const f=new THREE.Mesh(new THREE.SphereGeometry(s,10,8),fluffM);f.position.set(x,y,z);body.add(f);}
-const muzzle=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),jelly('#ffeede',{opacity:.95,emissiveIntensity:.12}));muzzle.scale.set(1.1,.7,.95);muzzle.position.set(0,1.06,.58);body.add(muzzle);
-const nose=new THREE.Mesh(new THREE.SphereGeometry(.06,12,10),jelly('#ff8fab',{roughness:.28,emissiveIntensity:.28,transmission:0}));nose.scale.set(1.4,.65,1);nose.position.set(0,1.08,.76);body.add(nose);
-const mouth=new THREE.Mesh(new THREE.TorusGeometry(.055,.014,8,16,Math.PI),M('#e8899a',{roughness:.45}));mouth.rotation.x=Math.PI;mouth.position.set(0,.98,.74);body.add(mouth);
+const furTex=mkCanvasTex((x,S)=>{x.fillStyle='#fff8ee';x.fillRect(0,0,S,S);
+ for(let i=0;i<900;i++){const a=Math.random()*Math.PI*2,r=Math.random()*S*.48;x.strokeStyle=`rgba(255,228,205,${.05+Math.random()*.08})`;x.lineWidth=1+Math.random();x.beginPath();x.moveTo(S/2+Math.cos(a)*r,S/2+Math.sin(a)*r);x.lineTo(S/2+Math.cos(a)*(r+2+Math.random()*3),S/2+Math.sin(a)*(r+2+Math.random()*3));x.stroke();}
+ for(let i=0;i<220;i++){x.fillStyle=`rgba(255,255,255,${.08+Math.random()*.1})`;x.fillRect(Math.random()*S,Math.random()*S,1,2+Math.random()*2);}},128);
+const bodyM=soft('#fff8ee',{roughness:.72,map:furTex,emissive:C('#fff8ee'),emissiveIntensity:.03,sheen:1,sheenRoughness:.82,sheenColor:C('#fff0e4')});
+const torsoM=soft('#ffd6a5',{roughness:.7,map:furTex,emissive:C('#ffd6a5'),emissiveIntensity:.04,sheen:.9,sheenRoughness:.8,sheenColor:C('#ffe0b8')});
+const fluffM=soft('#fff6ee',{roughness:.78,transparent:true,opacity:.55,emissive:C('#fff6ee'),emissiveIntensity:.02,sheen:1,sheenRoughness:.9,sheenColor:C('#ffe8dc')});
+// apricot body readable as clothing / secondary fur — not swallowed by head
+const torso=new THREE.Mesh(new THREE.SphereGeometry(.52,28,20),torsoM);torso.scale.set(1.05,1.02,.98);torso.position.y=.72;body.add(torso);
+const belly=new THREE.Mesh(new THREE.SphereGeometry(.34,18,14),soft('#ffe8c8',{roughness:.68,emissive:C('#ffe8c8'),emissiveIntensity:.03}));belly.scale.set(1.05,.9,.78);belly.position.set(0,.7,.22);body.add(belly);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.62,32,24),bodyM);head.position.y=1.62;body.add(head);
+// tiny soft rim fluff only (not a white shell that erases identity)
+for(const[x,y,z,s]of[[-.48,1.55,.18,.08],[.48,1.55,.18,.08],[-.18,2.12,.02,.07],[.18,2.12,.02,.07],[0,2.18,-.04,.06]]){const f=new THREE.Mesh(new THREE.SphereGeometry(s,10,8),fluffM);f.position.set(x,y,z);body.add(f);}
+const cheekL=new THREE.Mesh(new THREE.SphereGeometry(.16,14,12),soft('#ffd0c0',{roughness:.65,emissiveIntensity:.06}));cheekL.position.set(-.38,1.52,.4);body.add(cheekL);
+const cheekR=cheekL.clone();cheekR.position.x=.38;body.add(cheekR);
+const muzzle=new THREE.Mesh(new THREE.SphereGeometry(.16,16,12),soft('#ffe8dc',{roughness:.62,emissiveIntensity:.04}));muzzle.scale.set(1.05,.72,.95);muzzle.position.set(0,1.48,.55);body.add(muzzle);
+const nose=new THREE.Mesh(new THREE.SphereGeometry(.05,12,10),M('#ff8fab',{roughness:.4}));nose.scale.set(1.35,.65,1);nose.position.set(0,1.5,.7);body.add(nose);
+const mouth=new THREE.Mesh(new THREE.TorusGeometry(.04,.01,8,16,Math.PI),M('#e8899a',{roughness:.5}));mouth.rotation.x=Math.PI;mouth.position.set(0,1.4,.68);body.add(mouth);
 const ears=[];
 for(const s of[-1,1]){
- // clearly readable soft bunny ears — longer, rounded, fuzzy outline + pink jelly inside
- const ear=new THREE.Mesh(new THREE.SphereGeometry(.18,18,14),bodyM);ear.scale.set(.62,2.35,.42);ear.position.set(s*.38,1.95,.0);ear.rotation.z=-s*.42;ear.rotation.x=-.08;body.add(ear);ears.push(ear);
- const tip=new THREE.Mesh(new THREE.SphereGeometry(.12,12,10),bodyM);tip.scale.set(.7,1.1,.45);tip.position.set(s*.52,2.45,-.02);tip.rotation.z=-s*.5;body.add(tip);
- const earFuzz=new THREE.Mesh(new THREE.SphereGeometry(.14,12,10),fluffM);earFuzz.scale.set(.75,2.1,.5);earFuzz.position.set(s*.38,1.95,-.04);earFuzz.rotation.z=-s*.42;body.add(earFuzz);
- const inner=new THREE.Mesh(new THREE.SphereGeometry(.12,14,12),jelly('#ffb8c8',{opacity:.88,emissiveIntensity:.28,transmission:isMobile?.1:.55,roughness:.32,sheen:1,sheenRoughness:.7,sheenColor:C('#ffd0dc')}));inner.scale.set(.55,2.0,.28);inner.position.set(s*.38,1.95,.1);inner.rotation.z=-s*.42;body.add(inner);
- const white=new THREE.Mesh(new THREE.SphereGeometry(.15,14,12),jelly('#ffffff',{roughness:.2,transmission:0,opacity:1,emissiveIntensity:.08}));white.position.set(s*.28,1.28,.62);white.scale.set(1.05,1.15,.7);body.add(white);
- const eye=new THREE.Mesh(new THREE.SphereGeometry(.105,14,12),M('#2a2222',{roughness:.18}));eye.position.set(s*.28,1.26,.7);eye.scale.set(1,1.08,.55);body.add(eye);
- const iris=new THREE.Mesh(new THREE.SphereGeometry(.04,10,8),jelly('#6b4a3a',{roughness:.28,transmission:0,emissiveIntensity:.08}));iris.position.set(s*.275,1.245,.76);body.add(iris);
- const shine=new THREE.Mesh(new THREE.SphereGeometry(.048,8,8),M('#ffffff',{roughness:.08}));shine.position.set(s*.23,1.34,.78);body.add(shine);
- const shine2=new THREE.Mesh(new THREE.SphereGeometry(.022,6,6),M('#ffffff',{roughness:.08}));shine2.position.set(s*.33,1.2,.78);body.add(shine2);
- const bl=new THREE.Mesh(new THREE.SphereGeometry(.14,12,10),jelly('#ff9db8',{transparent:true,opacity:.62,transmission:0,emissiveIntensity:.28}));bl.scale.set(1.55,.75,.3);bl.position.set(s*.52,1.1,.48);body.add(bl);}
-const scarfM=jelly('#ff8fab',{roughness:.32,opacity:.92,emissiveIntensity:.22,transmission:isMobile?.08:.4});
-const scarf=new THREE.Mesh(new THREE.TorusGeometry(.4,.15,12,28).rotateX(Math.PI/2),scarfM);scarf.position.y=.82;body.add(scarf);
-const scarfBow=new THREE.Mesh(new THREE.SphereGeometry(.15,12,10),scarfM);scarfBow.scale.set(1.35,.7,1);scarfBow.position.set(.22,.76,.4);body.add(scarfBow);
-const scarfKnot=new THREE.Mesh(new THREE.SphereGeometry(.08,10,8),scarfM);scarfKnot.position.set(.22,.76,.5);body.add(scarfKnot);
-for(const[sx,sy,sz,rx]of[[.3,.58,.4,.4],[.42,.46,.48,.65]]){const t=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),scarfM);t.scale.set(.7,1.35,.5);t.position.set(sx,sy,sz);t.rotation.x=rx;t.rotation.z=.35;body.add(t);}
-const feet=[];for(const s of[-1,1]){const f=new THREE.Mesh(new THREE.SphereGeometry(.16,14,12),jelly('#ffd0a8',{opacity:.96,roughness:.4}));f.scale.set(1.2,.55,1.45);f.position.set(s*.2,.09,0);hero.add(f);
- const pad=new THREE.Mesh(new THREE.SphereGeometry(.055,8,6),jelly('#ffb0a0',{opacity:.9}));pad.scale.set(1.4,.35,1.7);pad.position.set(s*.2,.03,.08);hero.add(pad);feet.push(f);}
-// fluffy round cotton tail — readable from the default behind-camera view
-const puff=new THREE.Mesh(new THREE.SphereGeometry(.3,16,14),bodyM);puff.position.set(0,.48,-.5);body.add(puff);
-const puff2=new THREE.Mesh(new THREE.SphereGeometry(.24,12,10),fluffM);puff2.position.set(0,.54,-.62);body.add(puff2);
-for(const[x,y,z,s]of[[-.14,.56,-.58,.14],[.14,.56,-.58,.14],[0,.66,-.52,.13],[-.1,.42,-.58,.12],[.1,.42,-.58,.12],[0,.5,-.7,.11],[-.18,.48,-.52,.1],[.18,.48,-.52,.1]]){const f=new THREE.Mesh(new THREE.SphereGeometry(s,10,8),fluffM);f.position.set(x,y,z);body.add(f);}
+ // long rounded ears + solid pink inner (must read from front and back)
+ const ear=new THREE.Mesh(new THREE.SphereGeometry(.2,18,14),bodyM);ear.scale.set(.7,2.15,.48);ear.position.set(s*.42,2.28,.02);ear.rotation.z=-s*.28;ear.rotation.x=-.05;body.add(ear);ears.push(ear);
+ const tip=new THREE.Mesh(new THREE.SphereGeometry(.11,12,10),bodyM);tip.scale.set(.72,1.1,.42);tip.position.set(s*.52,2.78,-.02);tip.rotation.z=-s*.34;body.add(tip);
+ const inner=new THREE.Mesh(new THREE.SphereGeometry(.12,14,12),soft('#ffb0c4',{roughness:.55,emissive:C('#ffb0c4'),emissiveIntensity:.06,sheen:.8,sheenRoughness:.7,sheenColor:C('#ffd0dc')}));inner.scale.set(.52,1.95,.26);inner.position.set(s*.42,2.28,.12);inner.rotation.z=-s*.28;body.add(inner);
+ // pink tip peek from behind so ears stay readable from the default back angle
+ const innerBack=new THREE.Mesh(new THREE.SphereGeometry(.08,10,8),soft('#ffb0c4',{roughness:.55,emissive:C('#ffb0c4'),emissiveIntensity:.05}));innerBack.scale.set(.55,1.1,.35);innerBack.position.set(s*.42,2.55,-.06);innerBack.rotation.z=-s*.28;body.add(innerBack);
+ // bean eyes with catchlights — opaque so bloom cannot wash them out
+ const eye=new THREE.Mesh(new THREE.SphereGeometry(.085,14,12),M('#2a2222',{roughness:.22}));eye.position.set(s*.24,1.68,.58);eye.scale.set(1,1.08,.55);body.add(eye);
+ const shine=new THREE.Mesh(new THREE.SphereGeometry(.028,8,8),M('#ffffff',{roughness:.1}));shine.position.set(s*.2,1.74,.66);body.add(shine);
+ const shine2=new THREE.Mesh(new THREE.SphereGeometry(.014,6,6),M('#ffffff',{roughness:.1}));shine2.position.set(s*.28,1.62,.66);body.add(shine2);
+ const bl=new THREE.Mesh(new THREE.SphereGeometry(.11,12,10),M('#ff9db8',{transparent:true,opacity:.45,roughness:.6}));bl.scale.set(1.45,.7,.28);bl.position.set(s*.42,1.48,.42);body.add(bl);}
+// bright pink scarf — opaque enough to survive bloom
+const scarfM=soft('#ff8fa3',{roughness:.55,emissive:C('#ff8fa3'),emissiveIntensity:.06,sheen:.7,sheenRoughness:.75,sheenColor:C('#ffc0cc')});
+const scarf=new THREE.Mesh(new THREE.TorusGeometry(.4,.13,12,28).rotateX(Math.PI/2),scarfM);scarf.position.y=1.12;body.add(scarf);
+const scarfBow=new THREE.Mesh(new THREE.SphereGeometry(.13,12,10),scarfM);scarfBow.scale.set(1.35,.7,1);scarfBow.position.set(.22,1.02,.38);body.add(scarfBow);
+const scarfKnot=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),scarfM);scarfKnot.position.set(.22,1.02,.48);body.add(scarfKnot);
+for(const[sx,sy,sz,rx]of[[.28,.92,.4,.4],[.4,.72,.46,.65]]){const t=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),scarfM);t.scale.set(.7,1.4,.5);t.position.set(sx,sy,sz);t.rotation.x=rx;t.rotation.z=.35;body.add(t);}
+const feet=[];for(const s of[-1,1]){const f=new THREE.Mesh(new THREE.SphereGeometry(.18,14,12),soft('#e9b48a',{roughness:.68,emissive:C('#e9b48a'),emissiveIntensity:.03}));f.scale.set(1.1,.65,1.35);f.position.set(s*.24,.12,0);hero.add(f);
+ const pad=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),M('#f0a090',{roughness:.7}));pad.scale.set(1.4,.35,1.7);pad.position.set(s*.24,.04,.08);hero.add(pad);feet.push(f);}
+// cotton tail — clear head/body/scarf silhouette from behind
+const puff=new THREE.Mesh(new THREE.SphereGeometry(.2,16,14),bodyM);puff.position.set(0,.78,-.48);body.add(puff);
+const puff2=new THREE.Mesh(new THREE.SphereGeometry(.14,12,10),fluffM);puff2.position.set(0,.84,-.56);body.add(puff2);
 hero.traverse(o=>{if(o.isMesh)o.castShadow=true;});
 const shadowBlob=new THREE.Mesh(new THREE.CircleGeometry(.55,20).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.11,depthWrite:false}));shadowBlob.position.y=.02;hero.add(shadowBlob);
+// face the default afternoon camera so the character reads as a bunny, not a back-facing egg
+hero.rotation.y=0.35;
 
 // ---------- particles: petals & fireflies
 function dotTex(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.6)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);}
@@ -516,7 +518,7 @@ jb.addEventListener('pointermove',jmove);const jend=()=>{jid=null;joy.x=joy.y=0;
 document.querySelectorAll('#times button').forEach((b,i)=>b.onclick=()=>setTime(i));
 const muteB=document.getElementById('mute');muteB.onclick=()=>{const m=audio.toggle();muteB.textContent=m?'♪ 静音':'♪ 声音';muteB.classList.toggle('off',m);};
 const start=document.getElementById('start');
-function begin(){start.classList.add('hide');document.body.classList.add('live');audio.start();setTimeout(()=>start.remove(),900);}
+function begin(){start.classList.add('hide');document.body.classList.add('live');audio.start();lastInput=performance.now();setTimeout(()=>start.remove(),900);}
 start.addEventListener('click',begin);
 
 // ---------- loop

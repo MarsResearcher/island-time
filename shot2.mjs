@@ -44,7 +44,10 @@ const pre=mob?'mobile':'desk';await p.screenshot({path:out(`${pre}-0-start.png`)
 await p.evaluate(()=>__cozy.begin());await p.waitForTimeout(2500);
 if(!mob){
  for(const [i,n] of [[0,'morning'],[1,'afternoon'],[2,'dusk'],[3,'night']]){
-  await assertTime(p,i,n);await p.waitForTimeout(3500);await p.screenshot({path:out(`desk-${i+1}-${n}.png`)});
+  await assertTime(p,i,n);
+  // keep bunny facing the default camera so identity reads in panorama shots
+  await p.evaluate(()=>{__cozy.hero.rotation.y=0.35;__cozy.cam(0.35,0.42,14);});
+  await p.waitForTimeout(3500);await p.screenshot({path:out(`desk-${i+1}-${n}.png`)});
  }
  await assertTime(p,2,'walk-dusk');await p.evaluate(()=>{__cozy.sim.y=-1;});await p.waitForTimeout(2500);
  await p.evaluate(()=>{__cozy.sim.y=0;__cozy.sim.x=0;__cozy.rot(2.4,-.15)});await p.waitForTimeout(4000);await p.screenshot({path:out('desk-5-walk-rotate.png')});
