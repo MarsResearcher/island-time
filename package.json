@@ -7,7 +7,8 @@
   "type": "module",
   "scripts": {
     "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=cozy.js",
-    "shots": "SHOTS_DIR=shots/v5 node shot2.mjs",
+    "shots": "SHOTS_DIR=shots/v6 node shot2.mjs",
+    "shots:v6": "SHOTS_DIR=shots/v6 node shot2.mjs",
     "shots:v5": "SHOTS_DIR=shots/v5 node shot2.mjs",
     "shots:v4": "SHOTS_DIR=shots/v4 node shot2.mjs",
     "shots:v3": "SHOTS_DIR=shots/v3 node shot2.mjs",
