@@ -1,13 +1,13 @@
 # 小岛时光 · Island Time
 
-> 一个可以慢下来的地方。（v3：走近也能看见的手作细节）
+> 一个可以慢下来的地方。（v4：莫奈草甸 · 果冻毛玻璃 · 更可爱的兔子）
 > 风很轻，花开着，屋里的灯会为你亮起——戴上耳机，慢慢走走。
 
-![小岛时光 · 夜晚](shots/v3/desk-4-night.png)
+![小岛时光 · 夜晚](shots/v4/desk-4-night.png)
 
 | 黄昏 | 散步转视角 |
 |---|---|
-| ![黄昏](shots/v3/desk-3-dusk.png) | ![散步](shots/v3/desk-5-walk-rotate.png) |
+| ![黄昏](shots/v4/desk-3-dusk.png) | ![散步](shots/v4/desk-5-walk-rotate.png) |
 
 🌐 在线体验：<https://marsresearcher.github.io/island-time/>
 
@@ -32,27 +32,27 @@
 | 切换时间 | 底部按钮 **上午 / 下午 / 黄昏 / 夜晚** | 同左 |
 | 声音 | 右上角 **♪ 声音 / 静音** | 同左 |
 
-## 截图（v3）
+## 截图（v4）
 
 | 上午 | 下午 | 黄昏 | 夜晚 |
 |---|---|---|---|
-| ![上午](shots/v3/desk-1-morning.png) | ![下午](shots/v3/desk-2-afternoon.png) | ![黄昏](shots/v3/desk-3-dusk.png) | ![夜晚](shots/v3/desk-4-night.png) |
+| ![上午](shots/v4/desk-1-morning.png) | ![下午](shots/v4/desk-2-afternoon.png) | ![黄昏](shots/v4/desk-3-dusk.png) | ![夜晚](shots/v4/desk-4-night.png) |
 
-| 开始 | 散步转视角 | 夜里的小屋 | 小屋近景 | 池塘近景 |
+| 开始 | 散步转视角 | 夜里的小屋 | 兔子近景 | 池塘近景 |
 |---|---|---|---|---|
-| ![开始](shots/v3/desk-0-start.png) | ![散步](shots/v3/desk-5-walk-rotate.png) | ![小屋](shots/v3/desk-6-night-house.png) | ![近景小屋](shots/v3/desk-7-close-cottage.png) | ![近景池塘](shots/v3/desk-8-close-pond.png) |
+| ![开始](shots/v4/desk-0-start.png) | ![散步](shots/v4/desk-5-walk-rotate.png) | ![小屋](shots/v4/desk-6-night-house.png) | ![兔子](shots/v4/desk-7-close-bunny.png) | ![池塘](shots/v4/desk-8-close-pond.png) |
 
-v2 → v3 对比（下午 / 黄昏 / 夜晚）：
+v2 → v3 → v4 对比：
 
-| 下午 | 黄昏 | 夜晚 |
-|---|---|---|
-| ![下午对比](shots/v3/compare-afternoon.png) | ![黄昏对比](shots/v3/compare-dusk.png) | ![夜晚对比](shots/v3/compare-night.png) |
+| 下午 | 夜晚 |
+|---|---|
+| ![下午三联](shots/v4/compare-afternoon-v2-v3-v4.png) | ![夜晚三联](shots/v4/compare-night-v2-v3-v4.png) |
 
 移动端（竖屏）：
 
 | 开始 | 下午 | 黄昏 |
 |---|---|---|
-| <img src="shots/v3/mobile-0-start.png" width="220"> | <img src="shots/v3/mobile-1-afternoon.png" width="220"> | <img src="shots/v3/mobile-2-dusk.png" width="220"> |
+| <img src="shots/v4/mobile-0-start.png" width="220"> | <img src="shots/v4/mobile-1-afternoon.png" width="220"> | <img src="shots/v4/mobile-2-dusk.png" width="220"> |
 
 ## 本地运行 / 开发
 
@@ -62,8 +62,8 @@ v2 → v3 对比（下午 / 黄昏 / 夜晚）：
 npm install
 npm run build        # esbuild src/main.js → cozy.js
 # 重新截图（需要本机 Chrome；可用 CHROME_PATH、SHOTS_DIR 覆盖默认值）：
-CHROME_PATH=/path/to/chrome npm run shots   # 默认截图 → shots/v3/
-SHOTS_DIR=shots/v2 npm run shots            # 如需重打 v2 目录
+CHROME_PATH=/path/to/chrome npm run shots   # 默认截图 → shots/v4/
+SHOTS_DIR=shots/v3 npm run shots            # 如需重打其他版本目录
 ```
 
 ## 目录
@@ -73,8 +73,8 @@ index.html   页面与 UI（毛玻璃按钮、开始遮罩）
 cozy.js      打包后的完整程序（three.js 已内置）
 src/main.js  源码：场景、光照、时间、音频、输入
 shot.mjs     v1 截图脚本
-shot2.mjs    截图脚本（默认输出 shots/v3/）
-shots/       截图（v1 在根目录，v2/v3 分子目录）
+shot2.mjs    截图脚本（默认输出 shots/v4/）
+shots/       截图（v1 在根目录，v2/v3/v4 分子目录）
 DESIGN.md    设计说明
 ```
 
