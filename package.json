@@ -8,6 +8,7 @@
   "scripts": {
     "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=cozy.js",
     "shots": "node shot2.mjs",
+    "shots:v2": "SHOTS_DIR=shots/v2 node shot2.mjs",
     "shots:v1": "node shot.mjs"
   },
   "dependencies": { "three": "^0.186.1" },
